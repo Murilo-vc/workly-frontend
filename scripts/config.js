@@ -1,1 +1,6 @@
-export const apiUrl = 'http://localhost:8080';
+export const getApiUrl = () => {
+  const ip = sessionStorage.getItem('ip');
+  const port = sessionStorage.getItem('port');
+
+  return `http://${ip}:${port}`;
+}

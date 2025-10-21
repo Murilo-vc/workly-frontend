@@ -1,4 +1,4 @@
-import { apiUrl } from './config.js';
+import { getApiUrl } from './config.js';
 
 document.getElementById('signup-form').addEventListener('submit', function(event) {
   event.preventDefault();
@@ -13,6 +13,7 @@ document.getElementById('signup-form').addEventListener('submit', function(event
   
   // Make a request to your sign up endpoint here
   // For example:
+  const apiUrl = getApiUrl();
   fetch(apiUrl + '/users', {
     method: 'POST',
     headers: {

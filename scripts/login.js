@@ -1,4 +1,4 @@
-import { apiUrl } from './config.js';
+import { getApiUrl } from './config.js';
 
 document.getElementById('login-form').addEventListener('submit', function(event) {
   event.preventDefault();
@@ -8,6 +8,7 @@ document.getElementById('login-form').addEventListener('submit', function(event)
   
   // Make a request to your login endpoint here
   // For example:
+  const apiUrl = getApiUrl();
   fetch(apiUrl + '/login', {
     method: 'POST',
     headers: {
@@ -31,7 +32,7 @@ document.getElementById('login-form').addEventListener('submit', function(event)
     // Login successful, redirect to a new page or show a success message
     let token = data.token;
     sessionStorage.setItem('token', token);
-    window.location.href = '../index.html';
+    window.location.href = './user-details.html';
   })
   .catch(error => {
     alert(error.body.json().message);

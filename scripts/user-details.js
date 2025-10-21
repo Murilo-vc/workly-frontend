@@ -1,5 +1,13 @@
-import { apiUrl } from './config.js';
+import { getApiUrl } from './config.js';
 import { decodeJwt } from './token-utils.js';
+
+if(!sessionStorage.getItem("ip") || !sessionStorage.getItem("port")){
+    location.replace("../index.html");
+}
+
+if(!localStorage.getItem("token") && !sessionStorage.getItem("token")){
+    location.replace("./login.html");
+}
 
 document.getElementById('read-btn').addEventListener('click', function(event) {
   event.preventDefault();
@@ -7,6 +15,7 @@ document.getElementById('read-btn').addEventListener('click', function(event) {
   const token = sessionStorage.getItem('token');
   const userId = decodeJwt(token).sub;
 
+  const apiUrl = getApiUrl();
   fetch(apiUrl + '/users/' + userId, {
     method: 'GET',
     headers: {
@@ -22,7 +31,16 @@ document.getElementById('read-btn').addEventListener('click', function(event) {
     }
 
     if (status === 401) {
-      // window.location.href = './../login.html';
+      alert("Token invalido");
+      window.location.href = './../login.html';
+    }
+
+    if (status === 403) {
+      alert("Acesso negado!");
+    }
+
+    if (status === 404) {
+      alert("Usuário nao encontrado!");
     }
   })
   .then(data => {
@@ -73,6 +91,7 @@ document.getElementById('edit-btn').addEventListener('click', function(event) {
       education: document.getElementById('education').value
     };
     
+    const apiUrl = getApiUrl();
     fetch(apiUrl + '/users/' + userId, {
       method: 'PATCH',
       headers: {
@@ -81,7 +100,35 @@ document.getElementById('edit-btn').addEventListener('click', function(event) {
       },
       body: JSON.stringify(userDetails)
     })
-    .then(response => response.json())
+    .then(response => {
+    let status = response.status;
+
+    if (status === 200) {
+      return response.json();
+    }
+
+    if (status === 401) {
+      alert("Token invalido");
+      window.location.href = './../login.html';
+    }
+
+    if (status === 403) {
+      alert("Acesso negado!");
+    }
+
+    if (status === 404) {
+      alert("Usuário nao encontrado!");
+    }
+
+    if (status === 404) {
+      var details = data.details;
+      var errorDetails = '';
+      details.forEach(function(detail) {
+        errorDetails += detail.field + ': ' + detail.error + '\n';
+      });
+      alert('Erros:\n' + errorDetails);
+      }
+  })
     .then(data => {
       if (data.success) {
         // User details updated successfully
@@ -106,6 +153,7 @@ document.getElementById('delete-btn').addEventListener('click', function(event) 
   const userId = decodeJwt(token).sub;
 
   // Make a request to delete the user account
+  const apiUrl = getApiUrl();
   fetch(apiUrl + '/users/' + userId, {
     method: 'DELETE',
     headers: {
@@ -121,7 +169,16 @@ document.getElementById('delete-btn').addEventListener('click', function(event) 
     }
 
     if (status === 401) {
-      window.location.href = './login.html';
+      alert("Token invalido");
+      window.location.href = './../login.html';
+    }
+
+    if (status === 403) {
+      alert("Acesso negado!");
+    }
+
+    if (status === 404) {
+      alert("Usuário nao encontrado!");
     }
 
     alert(response.body.json().message);

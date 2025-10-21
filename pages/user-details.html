@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>User Details</title>
+  <link rel="stylesheet" href="./styles/user-details.css">
+</head>
+<body>
+  <script src="./main.js" type="module"></script>
+  <div class="container">
+    <h2>User Details</h2>
+    <form id="user-details-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" readonly>
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" readonly>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" readonly>
+      <label for="phone">Phone:</label>
+      <input type="text" id="phone" name="phone" readonly>
+      <label for="experience">Experience:</label>
+      <input type="text" id="experience" name="experience" readonly>
+      <label for="education">Education:</label>
+      <input type="text" id="education" name="education" readonly>
+    </form>
+    <div class="buttons">
+      <button id="read-btn">Ler dados do usuário</button>
+      <button id="edit-btn">Editar usuário</button>
+      <button id="delete-btn">Deletar conta</button>
+    </div>
+  </div>
+
+  <script src="./scripts/user-details.js" type="module"></script>
+</body>
+</html>
